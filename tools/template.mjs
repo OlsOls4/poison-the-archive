@@ -272,6 +272,7 @@ function renderFailures(memories)
 {
   const score = find(memories, 'repo-blind-repair-score');
   const blur = find(memories, 'warroom-devlog');
+  const legibility = find(memories, 'warroom-legibility');
   const done = find(memories, 'attic-post-3dec');
   const squares = Array.from({length: 15}, (_, index) =>
     index === 14 ? html`<li class="is-score">0.15</li>` : html`<li>0.00</li>`);
@@ -289,8 +290,8 @@ function renderFailures(memories)
     </article>
     <article class="failure">
       <h3>The blur that cost frames</h3>
-      <p>I wrote about replacing backdrop blur because it cost frames on PICO OS 6. That’s why nothing on this page is made of frosted glass.</p>
-      <p class="failure__links">${link(blur.receipts[1], 'X post')} <a href="#${blur.id}">Open the memory</a></p>
+      <p>On 15 December I posted that backdrop blur “looks lovely on desktop, but on PICO OS 6 that blur cost us frames”. On 28 December I posted that there’s “no backdrop blur in the PICO Spatial SDK”. There’s none on this page either.</p>
+      <p class="failure__links">${link(blur.receipts[1], '15 Dec post')} ${link(legibility.receipts[0], '28 Dec post')} <a href="#${blur.id}">Open the memory</a></p>
     </article>
     <article class="failure">
       <h3>“Done” used to mean it looked right</h3>
@@ -329,7 +330,7 @@ function renderYear({memories, stats, snapshot})
   return html`<section id="year" class="year" aria-labelledby="year-title">
   <div class="section-head">
     <h2 id="year-title">${length} days, ${stats.activeDays} of them active</h2>
-    <p>My GitHub account starts on 12 October 2026, so this archive does too. It says nothing about January to September. ${link(stats.source, `${stats.githubContributions.toLocaleString('en-GB')} contributions on GitHub`)}, counted on 31 December. They’re contributions, not only commits.</p>
+    <p>My GitHub account starts on 12 October 2026, so this archive does too. It says nothing about January to September. ${link(stats.source, `${stats.githubContributions.toLocaleString('en-GB')} contributions on GitHub`)}, counted at 17:41 UTC on 31 December 2026. They’re contributions, not only commits.</p>
   </div>
   <div class="year__body">
     <figure class="calendar">

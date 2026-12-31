@@ -13,6 +13,8 @@ const ROOT = new URL('../', import.meta.url);
 const ARCHIVE = JSON.parse(await readFile(new URL('data/archive.json', ROOT), 'utf8'));
 /** @type {import('../js/types.js').Manifest} */
 const MANIFEST = JSON.parse(await readFile(new URL('data/fingerprints.json', ROOT), 'utf8'));
+/** Memories corrected against their sources after the brief was written. The brief lists each one. */
+const CORRECTED = ['x-start', 'repo-blind-repair-score', 'warroom-devlog', 'pico-captain', 'traptest-verity', 'pico-commander', 'warroom-legibility', 'glassmorphism'];
 const PAGE = await readFile(new URL('index.html', ROOT), 'utf8');
 
 test('the data is sound and every memory has a receipt', () =>
@@ -20,11 +22,22 @@ test('the data is sound and every memory has a receipt', () =>
   assert.deepEqual(validate(ARCHIVE), []);
 });
 
-test('the data matches the verified JSON in the brief', async () =>
+test('the data matches the brief, apart from its listed corrections', async () =>
 {
   const brief = await readFile(new URL('docs/BRIEF.md', ROOT), 'utf8');
   const json = brief.match(/```json\n([\s\S]*?)```/)?.[1] ?? '';
-  assert.deepEqual(ARCHIVE, JSON.parse(json));
+  /** @type {import('../js/types.js').Archive} */
+  const original = JSON.parse(json);
+  const uncorrected = (/** @type {import('../js/types.js').Memory} */ {id}) => !CORRECTED.includes(id);
+  assert.deepEqual(ARCHIVE.memories.map(({id}) => id), original.memories.map(({id}) => id));
+  assert.deepEqual(ARCHIVE.memories.filter(uncorrected), original.memories.filter(uncorrected));
+  assert.deepEqual(ARCHIVE.memories.map(({receipts}) => receipts), original.memories.map(({receipts}) => receipts));
+  assert.deepEqual([ARCHIVE.benchmark, ARCHIVE.lessons, ARCHIVE.attacks], [original.benchmark, original.lessons, original.attacks]);
+  assert.deepEqual(ARCHIVE.stats.busiestDays, original.stats.busiestDays);
+  for (const id of CORRECTED)
+  {
+    assert.ok(brief.includes(`\`${id}\``), id);
+  }
 });
 
 test('validation catches a memory without a receipt', () =>
