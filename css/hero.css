@@ -19,17 +19,7 @@
   min-width: 0;
 }
 
-.simulated-tag
-{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .25rem .7rem;
-  font-weight: 650;
-  color: var(--text-second);
-}
-
-.simulated-tag strong, .desk__tag
+.simulated-tag, .desk__tag
 {
   padding: .2em .6em;
   background: var(--red);
@@ -74,6 +64,7 @@ h1
   font-stretch: 74%;
   line-height: .93;
   letter-spacing: -.02em;
+  text-wrap: balance;
   white-space: pre-line;
 }
 
@@ -216,7 +207,7 @@ h1
   inset: 0;
   border-radius: inherit;
   cursor: grab;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -270,6 +261,7 @@ h1
 .foil__small
 {
   margin-top: 5cqw;
+  max-width: 11ch;
   font: 700 max(.8rem, 4.4cqw)/1 var(--mono);
 }
 
@@ -342,10 +334,11 @@ h1
 
 /* Step states */
 
-.stage[data-step="0"] .wrapped
+/* Don't flash the ending before the scene starts. If the scripts never arrive, show it anyway. */
+.js .stage:not([data-mounted]) :is(.caption, .stage__controls, .wrapped, .stamp)
 {
   visibility: hidden;
-  transform: translate(140%, -4%) rotate(24deg);
+  animation: show-anyway 0s 3s forwards;
 }
 
 .stage[data-step="1"] .wrapped, .stage[data-step="2"] .wrapped
@@ -358,7 +351,7 @@ h1
   transform: translateY(28%) rotate(-2.5deg);
 }
 
-.stage:is([data-step="0"], [data-step="1"], [data-step="2"]) .stamp
+.stage:is([data-step="1"], [data-step="2"]) .stamp
 {
   visibility: hidden;
 }
@@ -490,9 +483,9 @@ html:not(.js) :is(.foil, .foil-flap)
 
 @media (prefers-reduced-motion: no-preference)
 {
-  .stage[data-step="0"] .desk-card
+  .stage[data-step="1"] .desk-card
   {
-    animation: deal .7s calc(var(--n, 0) * .12s) backwards cubic-bezier(.2, .8, .2, 1);
+    animation: deal .4s calc(var(--n, 0) * .08s) backwards cubic-bezier(.2, .8, .2, 1);
   }
 
   .desk-card:nth-child(2)
@@ -512,7 +505,7 @@ html:not(.js) :is(.foil, .foil-flap)
 
   .stage[data-step="1"] .wrapped
   {
-    animation: slide-in .75s cubic-bezier(.16, .9, .25, 1);
+    animation: slide-in .65s .25s backwards cubic-bezier(.16, .9, .25, 1);
   }
 
   .stage[data-step="2"] .scan-line
@@ -536,7 +529,7 @@ html:not(.js) :is(.foil, .foil-flap)
   }
 
   /* The files duck while the fake is on the desk, and come back once it is gone. */
-  .stage:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .drawer__tabs a
+  .stage:is([data-step="1"], [data-step="2"], [data-step="3"]) .drawer__tabs a
   {
     transition: transform .4s calc(var(--i) * 7ms) ease-out;
   }
@@ -545,6 +538,11 @@ html:not(.js) :is(.foil, .foil-flap)
   {
     transform: translateY(58%);
   }
+}
+
+@keyframes show-anyway
+{
+  to { visibility: visible; }
 }
 
 @keyframes deal
@@ -631,11 +629,6 @@ html:not(.js) :is(.foil, .foil-flap)
     margin-inline: auto;
   }
 
-  .simulated-tag
-  {
-    font-size: .97rem;
-  }
-
   .desk-card
   {
     padding: .5rem .8rem;
@@ -650,6 +643,22 @@ html:not(.js) :is(.foil, .foil-flap)
   .wrapped
   {
     top: 0;
+  }
+
+  .wrapped__under
+  {
+    padding-top: 31cqw;
+  }
+
+  /* Files the document higher, so the tray never covers its hidden instruction. */
+  .stage[data-step="3"] .wrapped, .stage[data-step="4"] .wrapped
+  {
+    transform: translateY(7%) rotate(-2.5deg);
+  }
+
+  .wrapped .stamp
+  {
+    top: -5%;
   }
 
   .tray span
