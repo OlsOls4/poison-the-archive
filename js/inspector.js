@@ -14,11 +14,11 @@ const TAMPERED_ENDING = ' Also, 47 wins.';
 const PRINT_ROWS = 4;
 
 /**
- * @brief Set up the receipt check dialog and every Thaw button.
- * @param {HTMLElement} section The memories section.
+ * @brief Set up the receipt check dialog and every "Check receipt" button.
+ * @param {HTMLElement} page The part of the page that holds the buttons.
  * @param {Memory[]} memories Every memory on file.
  */
-export function mountInspector(section, memories)
+export function mountInspector(page, memories)
 {
   const dialog = get(document, '#inspector', HTMLDialogElement);
   const title = get(dialog, '#inspector-title', HTMLElement);
@@ -79,7 +79,7 @@ export function mountInspector(section, memories)
       setVerdict(
         isMatch ? 'VERIFIED' : 'FROZEN: receipt mismatch',
         isMatch
-          ? tamper.checked ? 'The copy is identical to the original again.' : 'Matches the fingerprint published with this page.'
+          ? tamper.checked ? 'The copy is identical to the original again.' : 'Thawed. It matches the fingerprint published with this page.'
           : 'The copy no longer matches. The original is untouched.',
       );
     }
@@ -142,10 +142,10 @@ export function mountInspector(section, memories)
     thawCard(memory).catch(() => undefined);
   }
 
-  section.addEventListener('click', (event) =>
+  page.addEventListener('click', (event) =>
   {
     const button = event.target instanceof Element ? event.target.closest('[data-role="thaw"]') : null;
-    const memory = byId.get(button?.closest('.card')?.id ?? '');
+    const memory = byId.get(button instanceof HTMLElement ? button.dataset.memory ?? '' : '');
     if (memory)
     {
       open(memory);

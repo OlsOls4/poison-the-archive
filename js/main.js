@@ -18,7 +18,7 @@ try
     /** @type {Promise<import('./types.js').Manifest>} */ (load('data/fingerprints.json')),
   ]);
   mountArena(get(document, '#arena', HTMLElement), archive, manifest);
-  mountInspector(MEMORIES, archive.memories);
+  mountInspector(get(document, 'main', HTMLElement), archive.memories);
   mountSweep(MEMORIES, archive.memories);
 }
 catch (error)
