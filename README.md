@@ -4,7 +4,7 @@
 
 [Open the live site](https://olsols4.github.io/poison-the-archive/) · [Watch the 80-second walkthrough](media/walkthrough.mp4) · [Desktop screenshot](media/desktop.png) · [Mobile screenshot](media/mobile.png)
 
-![The opening scene: a fake year in review stamped QUARANTINED, next to the real headline of 1,152 contributions and 61 active days. Labelled as a simulated attack.](media/hero.png)
+![The opening scene: a fake year in review stamped QUARANTINED, next to the real headline of 1,153 contributions and 61 active days. Labelled as a simulated attack.](media/hero.png)
 
 ## What it is
 
@@ -50,7 +50,7 @@ It's plain HTML, CSS and JavaScript: no framework, backend, tracking or API keys
 | The peeling foil | [`js/foil.js`](js/foil.js) |
 | The build, which writes every memory into `index.html` | [`tools/`](tools) |
 
-**Where the data came from.** Public GitHub repos and the contribution calendar, public X posts, Devpost pages and project READMEs. The contribution total of 1,152 was counted at 17:41 UTC on 31 December 2026. The original brief is in [`docs/BRIEF.md`](docs/BRIEF.md), with a list of what was corrected after checking the sources.
+**Where the data came from.** Public GitHub repos and the contribution calendar, public X posts, Devpost pages and project READMEs. The contribution total of 1,153 was counted at 18:22 UTC on 31 December 2026. The original brief is in [`docs/BRIEF.md`](docs/BRIEF.md), with a list of what was corrected after checking the sources.
 
 **What the fingerprint proves.** It shows that a claim or link differs from what was published. It isn't a blockchain, a digital signature, or proof that a human signed anything, and it doesn't check that the claim is true. That's what the receipts are for.
 

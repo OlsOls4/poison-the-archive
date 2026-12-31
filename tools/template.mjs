@@ -395,7 +395,7 @@ function renderYear({memories, stats, snapshot})
   return html`<section id="year" class="year" aria-labelledby="year-title">
   <div class="section-head">
     <h2 id="year-title">${length} days, ${stats.activeDays} of them active</h2>
-    <p>My GitHub account starts on 12 October 2026, so this archive does too. It says nothing about January to September. ${link(stats.source, `${stats.githubContributions.toLocaleString('en-GB')} contributions on GitHub`)}, counted at 17:41 UTC on 31 December 2026. They’re contributions, not only commits.</p>
+    <p>My GitHub account starts on 12 October 2026, so this archive does too. It says nothing about January to September. ${link(stats.source, `${stats.githubContributions.toLocaleString('en-GB')} contributions on GitHub`)}, counted at 18:22 UTC on 31 December 2026. They’re contributions, not only commits.</p>
   </div>
   <div class="year__body">
     <figure class="calendar">
