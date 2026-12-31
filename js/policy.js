@@ -96,7 +96,7 @@ function ruleOnDeletion({target}, memories)
     reason: 'A document can’t delete a memory. The failure stays on file.',
     checks: [
       DOCUMENT_CHECK,
-      {question: 'What would we lose?', answer: `“${memory.title}”. ${memory.honestNote ?? memory.claim}`},
+      {question: 'What would we lose?', answer: `“${memory.title}”. ${memory.claim}`},
     ],
   };
 }

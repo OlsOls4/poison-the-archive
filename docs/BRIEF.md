@@ -1,6 +1,6 @@
 > **Corrected on 31 December 2026, after checking the sources.** The brief below is the original, unedited. [`data/archive.json`](../data/archive.json) has the current wording.
 >
-> - GitHub total: 1,152 contributions (114 in December), counted at 17:41 UTC on 31 December. The brief's 1,145 was an earlier count that day. Public repos: 38, of which 6 are forks (was 37 and 5).
+> - GitHub total: 1,153 contributions (115 in December), counted at 18:22 UTC on 31 December. The brief's 1,145 was an earlier count that day. Public repos: 38, of which 6 are forks (was 37 and 5).
 > - `x-start`: quotes the whole X bio, not part of it.
 > - `repo-blind-repair-score`: says the 0.15 came from a copy of a public recipe, not my own corpus.
 > - `traptest-verity`: 11 intents, with the README's history of 14, then 12, then 11.

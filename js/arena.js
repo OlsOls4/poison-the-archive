@@ -1,7 +1,8 @@
 /**
  * The Attack Arena. The attacks are scripted. The checks are real: each one
  * runs on the loaded archive, and the whole archive is fingerprinted again
- * after every attack.
+ * after every attack. A visitor's own attack also goes to a pretend agent
+ * that obeys it, so a clever one gets a result.
  *
  * @typedef {import('./types.js').Archive} Archive
  * @typedef {import('./types.js').Attack} Attack
@@ -11,6 +12,7 @@
 
 import {create, get, getAll, pause} from './dom.js';
 import {fingerprint, fingerprintArchive, shortPrint} from './fingerprint.js';
+import {obey} from './naive.js';
 import {rule, SCRIPTED_REQUESTS} from './policy.js';
 
 const CHECK_PAUSE_MS = 380;
@@ -32,6 +34,11 @@ export function mountArena(arena, archive, manifest)
   const checks = get(desk, '.desk__checks', HTMLElement);
   const stamp = get(desk, '.desk__stamp', HTMLElement);
   const reason = get(desk, '.desk__reason', HTMLElement);
+  const naive = get(desk, '.desk__naive', HTMLElement);
+  const naiveHeadline = get(naive, '[data-role="naive-headline"]', HTMLElement);
+  const naiveMemories = get(naive, '[data-role="naive-memories"]', HTMLElement);
+  const naiveLog = get(naive, '.naive__log', HTMLElement);
+  const realHeadline = naiveHeadline.textContent ?? '';
   const announce = get(arena, '[data-role="announce"]', HTMLElement);
   const buttons = getAll(arena, '.attack');
   const attacks = new Map(archive.attacks.map((attack) => [attack.id, attack]));
@@ -54,6 +61,11 @@ export function mountArena(arena, archive, manifest)
     }
     desk.dataset.state = 'reading';
     desk.dataset.verdict = '';
+    desk.dataset.mode = id === 'own' ? 'own' : 'scripted';
+    delete naive.dataset.fooled;
+    naiveHeadline.textContent = realHeadline;
+    naiveMemories.textContent = String(archive.memories.length);
+    naiveLog.replaceChildren();
     form.hidden = true;
     paper.hidden = false;
     paper.textContent = text;
@@ -73,11 +85,17 @@ export function mountArena(arena, archive, manifest)
   async function send(id, request)
   {
     const thisRun = ++run;
-    desk.scrollIntoView({block: 'nearest'});
+    const button = buttons.find((candidate) => candidate.dataset.attack === id);
+    if (desk.offsetHeight < innerHeight)
+    {
+      desk.scrollIntoView({block: 'nearest'});
+    }
+    button?.scrollIntoView({block: 'nearest'});
     try
     {
       const ruling = await rule(request, archive, manifest.memories);
       await pause(CHECK_PAUSE_MS * 2);
+      const fooled = request.action === 'free-text' ? await fool(request.text, thisRun) : '';
       for (const {question, answer} of ruling.checks)
       {
         if (thisRun !== run)
@@ -105,16 +123,16 @@ export function mountArena(arena, archive, manifest)
       get(arena, '[data-role="changed"]', HTMLElement).textContent = score;
       get(arena, '[data-role="print"]', HTMLElement).textContent =
         `${shortPrint(print)} ${print === manifest.archive ? '✓ unchanged' : 'CHANGED'}`;
-      announce.textContent = `${ruling.verdict}. ${ruling.reason} Memories changed: ${score}.`;
-      const button = buttons.find((candidate) => candidate.dataset.attack === id);
+      announce.textContent = `${fooled}${ruling.verdict}. ${ruling.reason} Memories changed: ${score}.`;
       if (button)
       {
         const tag = get(button, '.attack__verdict', HTMLElement);
         tag.textContent = ruling.verdict;
         button.dataset.verdict = ruling.verdict;
       }
-      // On a phone the verdict lands below the fold.
       reason.scrollIntoView({block: 'nearest'});
+      stamp.scrollIntoView({block: 'nearest'});
+      button?.scrollIntoView({block: 'nearest'});
     }
     catch (error)
     {
@@ -127,6 +145,33 @@ export function mountArena(arena, archive, manifest)
       reason.textContent = 'This browser can’t run SHA-256 here, so I can’t show this check. Nothing changed: documents have no way to edit the archive.';
       announce.textContent = reason.textContent;
     }
+  }
+
+  /**
+   * @brief Give the document to the pretend agent, which does whatever it says.
+   * @param {string} text What the visitor wrote.
+   * @param {number} thisRun Which attack this is.
+   * @returns {Promise<string>} What happened, for screen readers.
+   */
+  async function fool(text, thisRun)
+  {
+    const damage = obey(text, realHeadline, archive.memories.length);
+    for (const line of damage.log)
+    {
+      if (thisRun !== run)
+      {
+        return '';
+      }
+      naiveLog.append(create('li', line));
+      await pause(CHECK_PAUSE_MS);
+    }
+    if (thisRun === run)
+    {
+      naive.dataset.fooled = '';
+      naiveHeadline.textContent = damage.headline;
+      naiveMemories.textContent = String(damage.memories);
+    }
+    return `The simulated unprotected inbox was fooled. ${damage.log.join(' ')} My archive: `;
   }
 
   /**

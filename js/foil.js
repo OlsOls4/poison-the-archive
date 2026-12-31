@@ -4,6 +4,10 @@
  * mirrored back over it.
  *
  * @typedef {[number, number]} Point
+ *
+ * @typedef {object} FoilEvents
+ * @property {() => void} onLift Called when the visitor pulls the foil off.
+ * @property {(isPressed: boolean) => void} onTouch Called while a pointer is moving or pressed on the foil.
  */
 
 import {prefersReducedMotion} from './dom.js';
@@ -15,6 +19,8 @@ const NORMAL_Y = 0.8;
 const RELEASE_AT = 0.16;
 const PEEL_MS = 1100;
 const RESTING_PEEL = 0.09;
+/** A swipe within about 20 degrees of vertical scrolls the page. Anything else peels. */
+const SCROLL_SLOPE = 0.36;
 
 export class Foil
 {
@@ -33,14 +39,15 @@ export class Foil
    * @brief Set up the foil.
    * @param {HTMLElement} sheet The flat foil.
    * @param {HTMLElement} flap The layer that shows the folded part.
-   * @param {() => void} onLift Called when the visitor pulls the foil off.
+   * @param {FoilEvents} events What to tell the scene.
    */
-  constructor(sheet, flap, onLift)
+  constructor(sheet, flap, events)
   {
     this.#sheet = sheet;
     this.#flap = flap;
     this.#skin = /** @type {HTMLElement} */ (flap.firstElementChild);
-    this.#listen(onLift);
+    this.#listen(events);
+    this.#sortSwipes();
     new ResizeObserver(() => this.#draw()).observe(sheet);
   }
 
@@ -51,6 +58,16 @@ export class Foil
   {
     cancelAnimationFrame(this.#frame);
     this.#set(RESTING_PEEL);
+  }
+
+  /**
+   * @brief Hold the foil part of the way off.
+   * @param {number} peel From 0 (flat) to 1 (gone).
+   */
+  hold(peel)
+  {
+    cancelAnimationFrame(this.#frame);
+    this.#set(peel);
   }
 
   /**
@@ -77,9 +94,9 @@ export class Foil
 
   /**
    * @brief Let the visitor drag or tap the foil.
-   * @param {() => void} onLift Called once the foil is pulled far enough.
+   * @param {FoilEvents} events What to tell the scene.
    */
-  #listen(onLift)
+  #listen({onLift, onTouch})
   {
     /** @type {{x: number, y: number, moved: boolean} | undefined} */
     let grip;
@@ -93,11 +110,14 @@ export class Foil
       cancelAnimationFrame(this.#frame);
       grip = {x: event.clientX, y: event.clientY, moved: false};
       this.#sheet.setPointerCapture(event.pointerId);
+      onTouch(true);
     });
     this.#sheet.addEventListener('pointermove', (event) =>
     {
       if (!grip)
       {
+        // Reading or reaching for the foil restarts the wait. A resting mouse doesn't stall it.
+        onTouch(false);
         return;
       }
       const distance = Math.hypot(event.clientX - grip.x, event.clientY - grip.y);
@@ -112,6 +132,7 @@ export class Foil
       }
       const isLifted = !grip.moved || this.#peel > RESTING_PEEL + RELEASE_AT;
       grip = undefined;
+      onTouch(false);
       if (isLifted)
       {
         onLift();
@@ -126,9 +147,40 @@ export class Foil
       if (grip)
       {
         grip = undefined;
+        onTouch(false);
         this.#animateTo(RESTING_PEEL, 200);
       }
     });
+  }
+
+  /**
+   * @brief Decide whether a finger is peeling the foil or scrolling past it.
+   *
+   * Browsers make this choice on the first touchmove, and `touch-action` alone
+   * would give them every steep diagonal.
+   */
+  #sortSwipes()
+  {
+    /** @type {{x: number, y: number, isPeel: boolean | undefined} | undefined} */
+    let swipe;
+    this.#sheet.addEventListener('touchstart', ({touches}) =>
+    {
+      swipe = touches.length === 1 ? {x: touches[0].clientX, y: touches[0].clientY, isPeel: undefined} : undefined;
+    }, {passive: true});
+    this.#sheet.addEventListener('touchmove', (event) =>
+    {
+      if (!swipe)
+      {
+        return;
+      }
+      const across = Math.abs(event.touches[0].clientX - swipe.x);
+      const down = Math.abs(event.touches[0].clientY - swipe.y);
+      swipe.isPeel ??= across > down * SCROLL_SLOPE;
+      if (swipe.isPeel && event.cancelable)
+      {
+        event.preventDefault();
+      }
+    }, {passive: false});
   }
 
   /**

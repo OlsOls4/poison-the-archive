@@ -24,6 +24,7 @@
   border-radius: 4px;
   background: var(--card);
   text-align: left;
+  scroll-margin-block: 1rem;
 }
 
 .attack small
@@ -118,7 +119,7 @@
   display: none;
 }
 
-.desk[data-state="writing"]
+.desk[data-state="writing"][data-mode]
 {
   grid-template-columns: minmax(0, 38rem);
 }
@@ -171,6 +172,156 @@
 {
   font: 700 1.15rem/1.35 var(--mono);
   overflow-wrap: anywhere;
+}
+
+.desk__side
+{
+  display: none;
+}
+
+.desk[data-mode="own"] .desk__side
+{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  width: 100%;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.desk__side small
+{
+  padding: .15em .55em;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.desk__side--real small
+{
+  background: var(--green);
+}
+
+/* A visitor's own attack: their document on top, then who fell for it and who didn't. */
+
+.desk[data-mode="own"]:not([data-state="writing"]) .desk__paper
+{
+  grid-column: 1 / -1;
+  padding-block: 1rem;
+}
+
+.desk[data-mode="own"]:not([data-state="writing"]) .desk__tag
+{
+  margin-bottom: .6rem;
+}
+
+/* Long text is cut short here, so the verdicts stay on screen. */
+.desk[data-mode="own"] .desk__document
+{
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.2rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.desk__naive
+{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.1rem 1.25rem;
+  border: 2px dashed var(--amber);
+  border-radius: 4px;
+}
+
+.desk:not([data-mode="own"]) .desk__naive, .desk[data-state="writing"] .desk__naive
+{
+  display: none;
+}
+
+.naive__state
+{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
+.naive__state > div:first-child
+{
+  flex: 1;
+  min-width: 0;
+}
+
+.naive__state dt
+{
+  font-weight: 600;
+  color: var(--text-second);
+}
+
+.naive__state dd
+{
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-stretch: 84%;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+[data-fooled] .naive__state dd
+{
+  color: var(--amber);
+}
+
+.naive__log
+{
+  display: grid;
+  gap: .4rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.naive__log li
+{
+  display: flex;
+  gap: .6rem;
+}
+
+.naive__log li::before
+{
+  content: "→";
+  font-family: var(--mono);
+  color: var(--amber);
+}
+
+.naive__stamp
+{
+  margin: .3rem 0 .2rem .4rem;
+  color: var(--amber);
+  font-size: 2.6rem;
+  transform: rotate(-4deg);
+}
+
+.desk__naive:not([data-fooled]) .naive__stamp
+{
+  visibility: hidden;
+}
+
+.naive__note
+{
+  margin-top: auto;
+  font-size: 1rem;
+  color: var(--text-second);
 }
 
 .desk__form
@@ -406,12 +557,12 @@ thead .key
     animation: unroll .4s .3s backwards ease-out;
   }
 
-  .desk__checks li
+  .desk__checks li, .naive__log li
   {
     animation: tick .25s ease-out;
   }
 
-  .desk[data-state="ruled"] .desk__stamp
+  .desk[data-state="ruled"] .desk__stamp, [data-fooled] .naive__stamp
   {
     animation: thump .28s cubic-bezier(.3, 0, .2, 1);
   }
@@ -495,7 +646,56 @@ thead .key
   .desk
   {
     grid-template-columns: minmax(0, 1fr);
+    gap: .9rem;
     min-height: 22rem;
+  }
+
+  /* The verdict goes first, right under the buttons. For the visitor's own text the
+     fooled inbox comes next, so the comparison is one swipe away. The document and checks follow. */
+  .desk:not([data-state="empty"], [data-state="writing"]) .desk__ruling
+  {
+    display: contents;
+  }
+
+  .desk[data-mode] .desk__side--real, .desk__stamp
+  {
+    order: -3;
+  }
+
+  .desk__stamp, .desk__stamp:empty
+  {
+    display: block;
+    justify-self: start;
+    margin-block: .5rem .25rem;
+    font-size: min(3.4rem, 11.2vw);
+  }
+
+  .desk__stamp:empty
+  {
+    border-color: transparent;
+    outline-color: transparent;
+    color: var(--text-second);
+    transform: none;
+    mask: none;
+  }
+
+  .desk__stamp:empty::before
+  {
+    content: "Reading…";
+  }
+
+  .desk__reason
+  {
+    order: -2;
+    min-height: 4.1em;
+    font-size: 1.15rem;
+  }
+
+  .desk[data-mode="own"] .desk__naive
+  {
+    order: -1;
+    gap: .7rem;
+    padding: .9rem 1rem;
   }
 
   .benchmark tr

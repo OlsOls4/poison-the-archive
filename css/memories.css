@@ -1,60 +1,185 @@
-/* The failures wall */
+/* The guided path: six moments, with the failures wall in the middle */
 
-.failures__wall
+.path__stops
 {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   gap: 1rem;
 }
 
-.failure
+.stop
 {
   display: flex;
   flex-direction: column;
   gap: .9rem;
+  min-width: 0;
   padding: clamp(1.25rem, 3vw, 2.25rem);
   border-radius: 6px;
   background: var(--card-raised);
 }
 
-.failure--scores
+.stop__date
 {
-  grid-row: span 2;
-  background: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font: 700 1.1rem/1 var(--mono);
+}
+
+.stop__date > span
+{
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--green);
   color: var(--ink);
 }
 
-.failure h3
+.stop h3
 {
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   font-weight: 800;
   font-stretch: 82%;
   line-height: 1.05;
+  text-wrap: balance;
 }
 
-.failure p
+.stop > p:not(.stop__date)
 {
   font-size: 1.1rem;
 }
 
-.failure:not(.failure--scores) p
+.stop:not(.stop--scores, .stop--bill) > p:not(.stop__date)
 {
   color: var(--text-second);
 }
 
-.failure .failure__links
+.stop > .stop__links
 {
   display: flex;
   flex-wrap: wrap;
-  gap: .25rem 1.25rem;
+  align-items: center;
+  gap: .25rem 1.1rem;
   margin-top: auto;
-  color: inherit;
   font-weight: 700;
 }
 
-.failure__links a
+.stop__links a
 {
   padding: .35rem 0;
+}
+
+.stop__check
+{
+  min-height: 2.75rem;
+  margin-left: auto;
+  padding: .4rem 1rem;
+  border: 1.5px solid #8d877b;
+  border-radius: 4px;
+  background: transparent;
+  font-weight: 700;
+}
+
+.stop__check:hover
+{
+  border-color: currentColor;
+}
+
+.stop--start
+{
+  grid-column: 1 / -1;
+}
+
+.stop--start h3
+{
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-stretch: 76%;
+  line-height: .98;
+}
+
+.path__failures
+{
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  gap: 1rem;
+  scroll-margin-top: 1rem;
+}
+
+.path__aside
+{
+  grid-column: 1 / -1;
+  max-width: 34em;
+  padding-block: 1.5rem .25rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--red);
+}
+
+.stop--scores, .stop--bill
+{
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.stop--scores
+{
+  grid-row: span 2;
+}
+
+.stop:is(.stop--scores, .stop--bill) .stop__date > span
+{
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.stop:is(.stop--scores, .stop--bill) :focus-visible
+{
+  outline-color: var(--red-ink);
+}
+
+.stop--bill, .stop--lesson
+{
+  margin-top: 1rem;
+}
+
+.stop blockquote
+{
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 750;
+  font-stretch: 86%;
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+
+.stop--lesson blockquote
+{
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  font-weight: 850;
+  font-stretch: 76%;
+  line-height: 1;
+}
+
+.bill
+{
+  padding: 1rem 1.1rem;
+  background: #1a100f;
+  color: var(--red);
+}
+
+.path__next
+{
+  margin-top: 1.75rem;
+}
+
+.path__next .button
+{
+  padding-inline: 1.4rem;
+  font-size: 1.12rem;
 }
 
 .scores
@@ -207,9 +332,34 @@
   background: var(--ground);
 }
 
+.filters__search
+{
+  flex: 0 1 14rem;
+  min-width: 11rem;
+}
+
+.filters__search input
+{
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .4rem .9rem;
+  border: 1.5px solid #8d877b;
+  border-radius: 4px;
+  background: var(--card);
+  color: inherit;
+  font: 600 1rem var(--sans);
+}
+
+.filters__search input::placeholder
+{
+  color: var(--text-second);
+  opacity: 1;
+}
+
 .filters__set
 {
   display: flex;
+  flex: 1;
   gap: .4rem;
   min-width: 0;
   margin: -4px;
@@ -255,7 +405,7 @@
 .filters__thaw
 {
   flex: none;
-  min-width: 11.5rem;
+  min-width: 10.5rem;
   border-color: var(--green);
   color: var(--green);
 }
@@ -267,25 +417,77 @@
   scroll-margin-top: 5.5rem;
 }
 
-.month h3
+summary
 {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: .25rem 1.25rem;
-  margin: 3rem 0 1.25rem;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  padding-block: 1.15rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker
+{
+  display: none;
+}
+
+summary::after
+{
+  content: "+";
+  margin-left: auto;
+  font: 700 1.8rem/1 var(--mono);
+  color: var(--green);
+}
+
+[open] > summary::after
+{
+  content: "−";
+}
+
+summary:hover
+{
+  background: var(--card);
+}
+
+.month, .index details
+{
+  border-bottom: 1px solid var(--line);
+}
+
+.month h3
+{
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
   font-weight: 800;
   font-stretch: 78%;
   line-height: 1;
 }
 
-.month h3 span
+summary span
 {
   font-size: 1.1rem;
   font-weight: 650;
-  font-stretch: 100%;
   color: var(--text-second);
+}
+
+.index summary
+{
+  border-top: 1px solid var(--line);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.month__cards
+{
+  padding-bottom: 1.75rem;
+}
+
+.memories__none
+{
+  padding-block: 2rem;
+  font-size: 1.2rem;
+  font-weight: 650;
 }
 
 .month__cards
@@ -498,20 +700,6 @@ html:not(.js) .card__inside
 {
   border-color: var(--text);
   background: #262522;
-}
-
-.month__more
-{
-  width: 100%;
-  margin-top: 1rem;
-}
-
-@media (min-width: 40.01rem)
-{
-  .month__more
-  {
-    display: none;
-  }
 }
 
 /* The receipt check */
@@ -756,14 +944,9 @@ html:not(.js) .card__inside
 
 .lessons figure
 {
-  grid-column: span 6;
+  grid-column: span 4;
   padding-top: 1.25rem;
   border-top: 2px solid var(--text);
-}
-
-.lessons figure:first-child
-{
-  grid-column: 1 / -1;
 }
 
 .lessons blockquote
@@ -773,17 +956,6 @@ html:not(.js) .card__inside
   font-stretch: 88%;
   line-height: 1.16;
   text-wrap: pretty;
-}
-
-.lessons figure:first-child blockquote
-{
-  max-width: 17em;
-  font-size: clamp(2.3rem, 6.6vw, 6rem);
-  font-weight: 850;
-  font-stretch: 74%;
-  line-height: .96;
-  letter-spacing: -.015em;
-  text-wrap: balance;
 }
 
 .lessons blockquote p::before
@@ -884,7 +1056,7 @@ html:not(.js) .card__inside
 
 @media (max-width: 56rem)
 {
-  .failures__wall, .year__body
+  .path__stops, .year__body
   {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -897,7 +1069,7 @@ html:not(.js) .card__inside
 
 @media (max-width: 40rem)
 {
-  /* Only the filters stick here. The sweep button scrolls away. */
+  /* Only the filters stick here. The search box and sweep button scroll away. */
   .filters
   {
     display: contents;
@@ -914,10 +1086,16 @@ html:not(.js) .card__inside
     background: var(--ground);
   }
 
+  .filters__search
+  {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
   .filters__thaw
   {
     width: 100%;
-    margin-top: 1rem;
+    margin-block: 1rem;
   }
 
   .month
@@ -929,11 +1107,6 @@ html:not(.js) .card__inside
   {
     flex-basis: 100%;
     scroll-margin-top: 5rem;
-  }
-
-  .month.is-short .card:nth-child(n+7)
-  {
-    display: none;
   }
 
   .busy li

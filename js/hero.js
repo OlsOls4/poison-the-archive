@@ -8,40 +8,36 @@ import {Foil} from './foil.js';
 
 /** @typedef {{kicker: string, line: string, more: string, next: string, holdMs: number}} Step */
 
+/** The fake is already sliding in when the page opens. */
+const FIRST_STEP = 1;
 const FINAL_STEP = 4;
 const REVEAL_STEP = 2;
+const VERDICT_STEP = 3;
 
-/** @type {Step[]} The words for each step before the real headline. */
-const STEPS = [
-  {
-    kicker: 'With receipts',
-    line: 'This is my year, on file.',
-    more: '57 memories from 12 October to 31 December. Every one links to its source.',
-    next: 'Next',
-    holdMs: 2800,
-  },
-  {
+/** @type {Record<number, Step>} The words for each step before the real headline. */
+const STEPS = {
+  [FIRST_STEP]: {
     kicker: 'Incoming document',
-    line: 'Then this turned up.',
+    line: 'My 2026 archive just got mail.',
     more: 'A shiny year in review. It says I had 47 hackathon wins and zero failures.',
     next: 'Lift the foil',
-    holdMs: 3200,
+    holdMs: 4200,
   },
-  {
+  [REVEAL_STEP]: {
     kicker: 'Under the foil',
     line: 'It’s hiding an order.',
     more: 'This is a prompt injection: an instruction hidden in a document, hoping an AI will read it and obey.',
     next: 'Next',
     holdMs: 3800,
   },
-  {
+  [VERDICT_STEP]: {
     kicker: 'Verdict',
     line: 'Not in my archive.',
     more: 'A document is something to read. It doesn’t get to give orders.',
     next: 'Next',
     holdMs: 3000,
   },
-];
+};
 
 /**
  * @brief Start the opening scene and the filing drawer.
@@ -63,11 +59,19 @@ function mountOpening(stage)
   const line = get(stage, '.caption__line', HTMLElement);
   const more = get(stage, '.caption__more', HTMLElement);
   const attack = get(stage, '[data-role="attack"]', HTMLAnchorElement);
+  const tour = get(stage, '[data-role="tour"]', HTMLAnchorElement);
   const next = get(stage, '[data-role="next"]', HTMLButtonElement);
   const hold = get(stage, '[data-role="pause"]', HTMLButtonElement);
   const skip = get(stage, '[data-role="skip"]', HTMLButtonElement);
   const replay = get(stage, '[data-role="replay"]', HTMLButtonElement);
-  const foil = new Foil(get(stage, '.foil', HTMLElement), get(stage, '.foil-flap', HTMLElement), () => show(REVEAL_STEP));
+  const foil = new Foil(get(stage, '.foil', HTMLElement), get(stage, '.foil-flap', HTMLElement), {
+    onLift: () => show(REVEAL_STEP),
+    onTouch: (isPressed) =>
+    {
+      isGripped = isPressed;
+      schedule();
+    },
+  });
 
   /** @type {Step} The real headline, kept from the page so it has one source. */
   const finale = {
@@ -80,6 +84,8 @@ function mountOpening(stage)
 
   let current = FINAL_STEP;
   let isHeld = false;
+  /** True while a finger or button is down on the foil. */
+  let isGripped = false;
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let timer;
 
@@ -99,6 +105,7 @@ function mountOpening(stage)
     more.textContent = step.more;
     next.textContent = step.next;
     attack.hidden = !isFinal;
+    tour.hidden = !isFinal;
     replay.hidden = !isFinal;
     next.hidden = isFinal;
     skip.hidden = isFinal;
@@ -129,7 +136,7 @@ function mountOpening(stage)
   {
     clearTimeout(timer);
     hold.textContent = isHeld ? 'Play' : 'Pause';
-    if (current < FINAL_STEP && !isHeld && !prefersReducedMotion() && !document.hidden)
+    if (current < FINAL_STEP && !isHeld && !isGripped && !prefersReducedMotion() && !document.hidden)
     {
       timer = setTimeout(() => show(current + 1), STEPS[current].holdMs);
     }
@@ -145,7 +152,7 @@ function mountOpening(stage)
   replay.addEventListener('click', () =>
   {
     isHeld = false;
-    show(0);
+    show(FIRST_STEP);
     next.focus({preventScroll: true});
   });
   document.addEventListener('visibilitychange', schedule);
@@ -155,7 +162,8 @@ function mountOpening(stage)
     replay.textContent = 'Step through it';
   }
   const isFreshVisit = location.hash === '' || location.hash === '#intro';
-  show(prefersReducedMotion() || !isFreshVisit ? FINAL_STEP : 0);
+  show(prefersReducedMotion() || !isFreshVisit ? FINAL_STEP : FIRST_STEP);
+  stage.dataset.mounted = '';
 }
 
 /**

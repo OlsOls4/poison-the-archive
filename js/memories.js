@@ -1,5 +1,6 @@
 /**
- * The memory cards: month filters, lids, deep links and the "Thaw all" sweep.
+ * The memory cards: search, filters, lids, deep links and the "check all" sweep.
+ * Months stay closed until someone opens, filters or searches them.
  *
  * @typedef {import('./types.js').Memory} Memory
  */
@@ -8,8 +9,6 @@ import {create, get, getAll, pause} from './dom.js';
 import {fingerprint, shortPrint} from './fingerprint.js';
 
 const SWEEP_PAUSE_MS = 22;
-/** How many cards a month shows on a small screen before "Show all". */
-const SHORT_LIST = 6;
 
 /**
  * @brief Set up the parts of the cards that need no archive data.
@@ -18,43 +17,58 @@ const SHORT_LIST = 6;
 export function mountCards(section)
 {
   const cards = getAll(section, '.card');
-  const months = getAll(section, '.month');
+  const months = Array.from(section.querySelectorAll('details'));
   const filters = getAll(section, '[data-filter]');
+  const search = get(section, '[data-role="search"]', HTMLInputElement);
+  const nothing = get(section, '[data-role="nothing"]', HTMLElement);
   const status = get(section, '[data-role="filter-status"]', HTMLElement);
+  const index = get(document, '#index details', HTMLDetailsElement);
+  const words = new Map(cards.map((card) => [card, describe(card)]));
+
+  /** The pressed filter: a month name, a flag, "all", or nothing. */
+  let filter = '';
 
   /**
-   * @brief Show only the cards that match a filter.
-   * @param {string} filter A month name, a flag or "all".
+   * @brief Show the cards that match the filter and the search, or close every month if neither is set.
    */
-  function apply(filter)
+  function apply()
   {
+    const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const isActive = filter !== '' || terms.length > 0;
     let shown = 0;
     for (const card of cards)
     {
       const month = card.closest('.month');
-      const isMatch = filter === 'all'
+      const isInFilter = filter === '' || filter === 'all'
         || (month instanceof HTMLElement && month.dataset.month === filter)
         || (card.dataset.flags ?? '').split(' ').includes(filter);
+      const isMatch = isInFilter && terms.every((term) => words.get(card)?.includes(term));
       card.hidden = !isMatch;
       shown += isMatch ? 1 : 0;
     }
     for (const month of months)
     {
       month.hidden = getAll(month, '.card').every((card) => card.hidden);
-      month.classList.toggle('is-short', filter === 'all' && !month.classList.contains('is-expanded'));
+      month.open = isActive && !month.hidden;
     }
     for (const button of filters)
     {
       button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
     }
-    status.textContent = `Showing ${shown} memories`;
+    nothing.hidden = shown > 0;
+    status.textContent = isActive ? `Showing ${shown} memories` : 'All months closed';
   }
 
   /**
-   * @brief Bring the card in the address bar into view, whatever is filtered.
+   * @brief Bring the card in the address bar into view, whatever is closed or filtered.
    */
   function followHash()
   {
+    if (location.hash === '#index')
+    {
+      index.open = true;
+      return;
+    }
     const card = cards.find(({id}) => id === decodeURIComponent(location.hash.slice(1)));
     if (!card)
     {
@@ -62,12 +76,14 @@ export function mountCards(section)
     }
     if (card.hidden)
     {
-      apply('all');
+      filter = '';
+      search.value = '';
+      apply();
     }
-    const month = card.closest('.month');
-    if (month instanceof HTMLElement && card.offsetParent === null)
+    const month = card.closest('details');
+    if (month)
     {
-      expand(month);
+      month.open = true;
     }
     card.scrollIntoView({block: 'start'});
     card.focus({preventScroll: true});
@@ -77,7 +93,9 @@ export function mountCards(section)
   {
     button.addEventListener('click', () =>
     {
-      apply(button.dataset.filter ?? 'all');
+      const chosen = button.dataset.filter ?? 'all';
+      filter = filter === chosen ? '' : chosen;
+      apply();
       // The bar is sticky, so go back to the first result if it is above.
       if (section.getBoundingClientRect().top < 0)
       {
@@ -85,19 +103,7 @@ export function mountCards(section)
       }
     });
   }
-  for (const month of months)
-  {
-    const more = get(month, '.month__more', HTMLButtonElement);
-    const count = getAll(month, '.card').length;
-    more.hidden = count <= SHORT_LIST;
-    more.addEventListener('click', () =>
-    {
-      const next = getAll(month, '.card')[SHORT_LIST];
-      expand(month);
-      next.focus({preventScroll: true});
-    });
-    month.classList.toggle('is-short', count > SHORT_LIST);
-  }
+  search.addEventListener('input', apply);
   for (const card of cards)
   {
     mountLid(card);
@@ -116,7 +122,7 @@ export function mountCards(section)
 }
 
 /**
- * @brief Set up "Thaw all", which checks every card against its published fingerprint.
+ * @brief Set up the button that checks every card against its published fingerprint.
  * @param {HTMLElement} section The memories section.
  * @param {Memory[]} memories Every memory on file.
  */
@@ -174,9 +180,13 @@ export async function thawCard(memory)
  */
 function mountLid(card)
 {
+  const button = card.querySelector('[data-role="lid"]');
+  if (!(button instanceof HTMLButtonElement))
+  {
+    return;
+  }
   const lid = get(card, '.card__lid', HTMLElement);
   const inside = get(card, '.card__inside', HTMLElement);
-  const button = get(card, '[data-role="lid"]', HTMLButtonElement);
   const label = get(card, '[data-role="lid-label"]', HTMLElement);
   inside.inert = true;
   button.addEventListener('click', () =>
@@ -190,12 +200,12 @@ function mountLid(card)
 }
 
 /**
- * @brief Show every card in a month.
- * @param {HTMLElement} month The month group.
+ * @brief Collect the words a search can find on a card.
+ * @param {HTMLElement} card The card.
+ * @returns {string} Its date, title, claim and details, in lower case.
  */
-function expand(month)
+function describe(card)
 {
-  month.classList.add('is-expanded');
-  month.classList.remove('is-short');
-  get(month, '.month__more', HTMLButtonElement).hidden = true;
+  const parts = [...getAll(card, 'header, h4, .card__case, .card__receipts')];
+  return parts.map((part) => part.textContent).join(' ').toLowerCase();
 }
