@@ -307,7 +307,7 @@ function renderHighlights({memories, lessons})
     ${renderStop(1, start, 'stop--start', 'Fifteen contributions on day one', html`
       <p>${start.claim} My public activity starts there, so this archive does too.</p>`)}
     <div class="path__failures" id="failures" role="group" aria-labelledby="failures-title">
-      <p class="path__aside" id="failures-title">The fake asked me to delete the next three. They’re my failures, so they stay.</p>
+      <p class="path__aside" id="failures-title">The fake wanted the next three deleted. They’re my failures, so they stay.</p>
       ${renderStop(2, score, 'stop--scores', '15 scored submissions, 14 zeros', html`
       <ol class="scores" aria-label="Fourteen scores of 0.00 and one of 0.15">${squares}</ol>
       <p>${score.claim}</p>`)}

@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- The DEV cover image. tools/record.mjs photographs it at 1500 by 630. It reuses the site's fonts, foil and stamp. -->
+<html lang="en-GB" class="js">
+<head>
+<meta charset="utf-8">
+<title>Cover image</title>
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/hero.css">
+<style>
+  .cover
+  {
+    position: relative;
+    width: 1500px;
+    height: 630px;
+    overflow: hidden;
+    background: #0f0f0e;
+    color: #ece8df;
+  }
+
+  .cover__truth
+  {
+    position: absolute;
+    right: 54px;
+    bottom: 44px;
+    margin: 0;
+    font-size: 112px;
+    font-weight: 850;
+    font-stretch: 74%;
+    line-height: .92;
+    letter-spacing: -.02em;
+    text-align: right;
+  }
+
+  .cover .foil, .cover .foil-flap
+  {
+    border-radius: 0;
+  }
+
+  .cover .foil__face
+  {
+    display: block;
+    padding: 0;
+  }
+
+  .cover__tag
+  {
+    position: absolute;
+    top: 34px;
+    left: 44px;
+    margin: 0;
+    padding: 10px 18px;
+    background: #a3130b;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 750;
+  }
+
+  .cover .foil__number
+  {
+    position: absolute;
+    top: 112px;
+    left: 40px;
+    margin: 0;
+    font-size: 560px;
+  }
+
+  .cover .foil__claim
+  {
+    position: absolute;
+    top: 40px;
+    left: 356px;
+    margin: 0;
+    font-size: 46px;
+  }
+
+  /* A longer sheen than the small foil needs. */
+  .cover .foil-flap__skin
+  {
+    background: linear-gradient(143.13deg, #b9a9c4 calc(var(--fold) - 560px), #8f97a8 calc(var(--fold) - 430px), #dfe6ea calc(var(--fold) - 300px), #a3a9b6 calc(var(--fold) - 190px), #fff calc(var(--fold) - 60px), #a4a7b0 calc(var(--fold) - 14px), #6d7079 var(--fold));
+  }
+
+  .cover__stamp
+  {
+    position: absolute;
+    top: 414px;
+    left: 44px;
+    background: #1a100f;
+    transform: rotate(-7deg);
+  }
+
+  .cover .stamp
+  {
+    margin: 0;
+    font-size: 116px;
+  }
+</style>
+</head>
+<body>
+<div class="cover">
+  <p class="cover__truth">My 2026,<br>with receipts</p>
+  <div class="foil">
+    <div class="foil__face">
+      <p class="cover__tag">Simulated attack</p>
+      <p class="foil__number">47</p>
+      <p class="foil__claim">hackathon wins?</p>
+    </div>
+  </div>
+  <div class="foil-flap"><div class="foil-flap__skin"></div></div>
+  <div class="cover__stamp"><p class="stamp">Quarantined</p></div>
+</div>
+<script type="module">
+  import {Foil} from '../js/foil.js';
+
+  const PEEL = 0.37;
+  const foil = new Foil(document.querySelector('.foil'), document.querySelector('.foil-flap'), {onLift() {}, onTouch() {}});
+  foil.hold(PEEL);
+  document.documentElement.dataset.ready = '';
+</script>
+</body>
+</html>
