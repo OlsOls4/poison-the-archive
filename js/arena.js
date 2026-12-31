@@ -113,6 +113,8 @@ export function mountArena(arena, archive, manifest)
         tag.textContent = ruling.verdict;
         button.dataset.verdict = ruling.verdict;
       }
+      // On a phone the verdict lands below the fold.
+      reason.scrollIntoView({block: 'nearest'});
     }
     catch (error)
     {

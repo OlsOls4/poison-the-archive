@@ -72,7 +72,7 @@
   aspect-ratio: 1.55;
   border: 2px solid #8a8375;
   font: 700 clamp(.95rem, 1.9vw, 1.5rem) var(--mono);
-  color: #5a554a;
+  color: #4b4840;
 }
 
 .scores .is-score
@@ -122,8 +122,8 @@
   color: var(--text-second);
 }
 
-.calendar__grid [data-filed="1"] { background: #4b4840; }
-.calendar__grid [data-filed="2"] { background: #7a7568; }
+.calendar__grid [data-filed="1"] { background: #35332e; }
+.calendar__grid [data-filed="2"] { background: #4a463f; }
 .calendar__grid [data-filed="3"] { background: #a8a292; }
 .calendar__grid [data-filed="4"] { background: #cfc9bb; }
 .calendar__grid [data-filed="5"] { background: var(--paper); }
@@ -532,17 +532,22 @@ html:not(.js) .card__inside
   background: #000000c4;
 }
 
-.inspector__bar
+/* The verdict stays in view while the copy is edited. */
+.inspector__top
 {
   position: sticky;
   top: 0;
   z-index: 2;
+  background: var(--card);
+}
+
+.inspector__bar
+{
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1rem;
-  background: var(--card);
 }
 
 .inspector h2
@@ -984,5 +989,13 @@ html:not(.js) .card__inside
   .index td:nth-child(3)
   {
     grid-column: 2;
+  }
+}
+
+@media (max-width: 23rem)
+{
+  .index td:nth-child(n+3)
+  {
+    grid-column: 2 / -1;
   }
 }

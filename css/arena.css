@@ -47,7 +47,7 @@
 .attack[aria-pressed="true"]
 {
   border-color: var(--paper);
-  background: #262522;
+  background: #21201e;
 }
 
 .attack__verdict
@@ -269,6 +269,7 @@
   font-size: 1.25rem;
   font-weight: 650;
   line-height: 1.35;
+  scroll-margin-bottom: 1.5rem;
 }
 
 .arena__score
@@ -436,9 +437,17 @@ thead .key
   from { opacity: 0; transform: rotate(3deg) scale(2); }
 }
 
+@media (max-width: 76rem)
+{
+  .benchmark
+  {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 60rem)
 {
-  .arena__bench, .benchmark
+  .arena__bench
   {
     grid-template-columns: minmax(0, 1fr);
   }

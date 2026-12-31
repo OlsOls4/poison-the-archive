@@ -475,11 +475,13 @@ function renderIndex({memories})
 function renderInspector()
 {
   return html`<dialog class="inspector" id="inspector" aria-labelledby="inspector-title">
-  <div class="inspector__bar">
-    <h2 id="inspector-title">Receipt check</h2>
-    <button class="button" type="button" data-role="close">Close</button>
+  <div class="inspector__top">
+    <div class="inspector__bar">
+      <h2 id="inspector-title">Receipt check</h2>
+      <button class="button" type="button" data-role="close">Close</button>
+    </div>
+    <div class="inspector__verdict" role="status"><strong></strong> <span></span></div>
   </div>
-  <div class="inspector__verdict" role="status"><strong></strong> <span></span></div>
   <label class="switch"><input type="checkbox" data-role="tamper"> <span>Simulate tampering <small>on a temporary copy</small></span></label>
   <div class="inspector__papers">
     <article class="paper" data-paper="original">
