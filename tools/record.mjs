@@ -169,7 +169,7 @@ async function perform(page, say)
   await page.waitForSelector('.stage[data-step="3"]');
   say('My archive reads it, refuses it and quarantines it.');
   await page.waitForSelector('.stage[data-step="4"]');
-  say('Here’s the real headline, from my public GitHub calendar.');
+  say('Here’s the real headline, from my GitHub calendar on 31 December.');
   await sleep(2600);
 
   await click(page, '[data-role="attack"]', true);

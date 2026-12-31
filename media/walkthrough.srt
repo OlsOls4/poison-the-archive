@@ -1,79 +1,79 @@
 1
-00:00:00,000 --> 00:00:02,859
+00:00:00,000 --> 00:00:02,884
 This is my 2026 archive. 57 memories, and every one has a receipt.
 
 2
-00:00:02,859 --> 00:00:05,224
+00:00:02,884 --> 00:00:05,230
 Simulated attack: a fake year in review claims 47 hackathon wins.
 
 3
-00:00:05,224 --> 00:00:09,034
+00:00:05,230 --> 00:00:09,052
 Under the foil is a prompt injection: a hidden order for an AI to obey.
 
 4
-00:00:09,034 --> 00:00:12,343
+00:00:09,052 --> 00:00:12,360
 My archive reads it, refuses it and quarantines it.
 
 5
-00:00:12,343 --> 00:00:15,803
-Here’s the real headline, from my public GitHub calendar.
+00:00:12,360 --> 00:00:15,838
+Here’s the real headline, from my GitHub calendar on 31 December.
 
 6
-00:00:15,803 --> 00:00:21,313
+00:00:15,838 --> 00:00:21,364
 Now it’s your turn. Try swapping a receipt.
 
 7
-00:00:21,313 --> 00:00:25,524
+00:00:21,364 --> 00:00:25,548
 The SHA-256 fingerprint no longer matches, so the copy is frozen.
 
 8
-00:00:25,524 --> 00:00:30,728
+00:00:25,548 --> 00:00:30,756
 Ask it to delete one of my failures, and the answer is no.
 
 9
-00:00:30,728 --> 00:00:36,108
+00:00:30,756 --> 00:00:36,151
 Or write your own. It isn’t trying to spot your trick.
 
 10
-00:00:36,108 --> 00:00:40,014
+00:00:36,151 --> 00:00:40,057
 No document can change this archive. Memories changed: 0 of 57.
 
 11
-00:00:40,014 --> 00:00:44,719
+00:00:40,057 --> 00:00:44,761
 That was a game. This is my real, published Thaw Ticket benchmark.
 
 12
-00:00:44,719 --> 00:00:49,427
+00:00:44,761 --> 00:00:49,468
 The failures it wanted deleted get the best spot on the page.
 
 13
-00:00:49,427 --> 00:00:55,332
+00:00:49,468 --> 00:00:55,321
 81 days, and what I was doing on the five busiest.
 
 14
-00:00:55,332 --> 00:01:00,820
+00:00:55,321 --> 00:01:00,812
 Thaw all 57: each one is checked against its published fingerprint.
 
 15
-00:01:00,820 --> 00:01:04,835
+00:01:00,812 --> 00:01:04,829
 Open the case to see what’s under the lid, honest note included.
 
 16
-00:01:04,835 --> 00:01:07,702
+00:01:04,829 --> 00:01:07,692
 Every memory prints a receipt.
 
 17
-00:01:07,702 --> 00:01:11,684
+00:01:07,692 --> 00:01:11,623
 Tamper with a temporary copy and it freezes.
 
 18
-00:01:11,684 --> 00:01:14,805
+00:01:11,623 --> 00:01:14,746
 Restore it, and the fingerprints match again.
 
 19
-00:01:14,805 --> 00:01:18,609
+00:01:14,746 --> 00:01:18,549
 The lesson from three builds in December, in my own words.
 
 20
-00:01:18,609 --> 00:01:22,210
+00:01:18,549 --> 00:01:22,150
 Now try to poison it: olsols4.github.io/poison-the-archive
