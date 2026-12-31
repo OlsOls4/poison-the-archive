@@ -1,3 +1,12 @@
+> **Corrected on 31 December 2026, after checking the sources.** The brief below is the original, unedited. [`data/archive.json`](../data/archive.json) has the current wording.
+>
+> - GitHub total: 1,152 contributions (114 in December), counted at 17:41 UTC on 31 December. The brief's 1,145 was an earlier count that day. Public repos: 38, of which 6 are forks (was 37 and 5).
+> - `x-start`: quotes the whole X bio, not part of it.
+> - `repo-blind-repair-score`: says the 0.15 came from a copy of a public recipe, not my own corpus.
+> - `traptest-verity`: 11 intents, with the README's history of 14, then 12, then 11.
+> - `warroom-devlog`, `warroom-legibility` and `glassmorphism`: each statement about blur or glass is tied to the post that says it.
+> - `pico-captain` and `pico-commander`: worded as things I posted on X.
+
 New project: Poison the Archive. It's my solo entry for the DEV New Year Challenge, prompt "Build Your 2026 Archive" (https://dev.to/challenges/new-year-2026-12-30). The deadline is Mon 18 Jan 2027, 07:59 UK. It's judged on creativity, technical execution, writing quality and how personal it feels. Everything you need is below.
 
 Repo and setup:

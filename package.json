@@ -1,0 +1,12 @@
+{
+  "name": "poison-the-archive",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Olly McBride's 2026, with receipts. A static year-in-review archive that quarantines prompt injections.",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check && node --test",
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1"
+  }
+}

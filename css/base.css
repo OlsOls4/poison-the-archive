@@ -1,0 +1,344 @@
+@font-face
+{
+  font-family: Archivo;
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face
+{
+  font-family: "Commit Mono";
+  src: url("../fonts/commit-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face
+{
+  font-family: "Commit Mono";
+  src: url("../fonts/commit-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root
+{
+  color-scheme: dark;
+  --ground: #0f0f0e;
+  --card: #171716;
+  --card-raised: #1c1c1b;
+  --line: #45423c;
+  --text: #ece8df;
+  --text-second: #cbc6ba;
+  --paper: #ece8df;
+  --ink: #171716;
+  --red: #ff8b7e;
+  --red-stamp: #ff5a4a;
+  --red-ink: #a5160b;
+  --green: #a3d6b5;
+  --green-ink: #1d5636;
+  --frost: #aad4ea;
+  --amber: #f2c26f;
+  --sans: Archivo, system-ui, sans-serif;
+  --mono: "Commit Mono", ui-monospace, monospace;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 5.1'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  background: var(--ground);
+  color: var(--text);
+  font: 500 1.0625rem/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+*, ::before, ::after
+{
+  box-sizing: border-box;
+}
+
+[hidden], html:not(.js) .needs-js
+{
+  display: none !important;
+}
+
+body
+{
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote
+{
+  margin: 0;
+  padding: 0;
+}
+
+ul, ol
+{
+  list-style: none;
+}
+
+a
+{
+  color: inherit;
+  text-decoration-color: #8d877b;
+  text-underline-offset: .22em;
+}
+
+a:hover
+{
+  text-decoration-color: currentColor;
+}
+
+button, textarea
+{
+  font: inherit;
+  color: inherit;
+}
+
+button
+{
+  cursor: pointer;
+}
+
+:focus-visible
+{
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+section:focus-visible, section:focus, .card:focus:not(:focus-visible)
+{
+  outline: none;
+}
+
+.visually-hidden
+{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link
+{
+  position: absolute;
+  left: var(--gutter);
+  top: -5rem;
+  z-index: 20;
+  padding: .7rem 1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus
+{
+  top: .5rem;
+}
+
+/* Header and footer */
+
+.masthead
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1.5rem;
+  height: 4rem;
+  padding: 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark
+{
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-stretch: 80%;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.masthead nav
+{
+  display: flex;
+  gap: clamp(.9rem, 2vw, 1.75rem);
+}
+
+.masthead nav a
+{
+  padding: .65rem 0;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.masthead nav a:hover, .wordmark:hover
+{
+  text-decoration: underline;
+}
+
+.colophon
+{
+  padding: 3rem var(--gutter) 4rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-second);
+}
+
+.colophon__links
+{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.75rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.colophon__links a
+{
+  padding: .4rem 0;
+}
+
+/* Shared pieces */
+
+main > section:not(.stage)
+{
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter) 0;
+}
+
+main > section:last-child
+{
+  padding-bottom: clamp(4rem, 9vw, 7rem);
+}
+
+h2
+{
+  font-size: clamp(2.3rem, 5.4vw, 4.6rem);
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: .98;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.section-head
+{
+  display: grid;
+  gap: 1rem;
+  max-width: 48rem;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.section-head > p
+{
+  max-width: 40rem;
+  font-size: 1.15rem;
+  color: var(--text-second);
+}
+
+.section-head strong
+{
+  color: var(--text);
+}
+
+.section-head > .fine-print, .fine-print
+{
+  max-width: 44rem;
+  font-size: 1rem;
+  color: var(--text-second);
+}
+
+.button
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: .55rem 1.1rem;
+  border: 1.5px solid #8d877b;
+  border-radius: 4px;
+  background: var(--card-raised);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover
+{
+  border-color: var(--text);
+}
+
+.button--main
+{
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.button--main:hover
+{
+  background: #fff;
+}
+
+.button--ink
+{
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.stamp
+{
+  border: .1em solid currentColor;
+  outline: .035em solid currentColor;
+  outline-offset: .07em;
+  padding: .08em .3em .06em;
+  color: var(--red-stamp);
+  font-size: 3rem;
+  font-weight: 900;
+  font-stretch: 68%;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  mask: var(--grain);
+}
+
+@media (max-width: 40rem)
+{
+  .masthead
+  {
+    gap: .75rem;
+  }
+
+  .masthead nav
+  {
+    gap: .9rem;
+    font-size: 1rem;
+  }
+
+  .masthead nav a:nth-child(n+4), .masthead nav a:nth-child(2)
+  {
+    display: none;
+  }
+}
+
+@media (max-width: 23rem)
+{
+  .masthead nav a:first-child
+  {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+  html
+  {
+    scroll-behavior: smooth;
+  }
+}
