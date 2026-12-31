@@ -2,7 +2,7 @@
 
 Olly McBride's 2026, with receipts. Entry for the DEV New Year Challenge (Build Your 2026 Archive). Build brief: docs/BRIEF.md
 
-[GitHub Pages](https://olsols4.github.io/poison-the-archive/) · [Desktop](media/1440.png) · [Mobile](media/390.png)
+[GitHub Pages](https://olsols4.github.io/poison-the-archive/) · [Desktop](media/1440.png) · [Mobile](media/390.png) · [Captioned tour](media/tour.mp4)
 
 ![A simulated year-in-review document stamped QUARANTINED on the archive desk](media/preview.jpg)
 
