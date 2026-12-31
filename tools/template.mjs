@@ -316,7 +316,7 @@ function renderYear({memories, stats, snapshot})
   {
     const date = new Date(start + index * DAY_MS).toISOString().slice(0, 10);
     const filed = memories.filter((memory) => memory.date === date).length;
-    const label = index % 7 === 0 ? newMonthInWeek(start + index * DAY_MS, index === 0) : undefined;
+    const label = index % 7 === 0 ? newMonthInWeek(start + index * DAY_MS, index === 0, snapshot) : undefined;
     return html`<span data-filed="${Math.min(filed, 5)}"${busiest.has(date) ? new Markup(' data-busy') : ''}${label ? html` data-month="${label}"` : ''}>${busiest.get(date)}</span>`;
   });
   const days = stats.busiestDays.map(({date, contributions}) =>
@@ -600,12 +600,13 @@ function shortDate(date)
  * @brief Name the month that starts in a week, for the calendar's column labels.
  * @param {number} monday The week's first day, in milliseconds.
  * @param {boolean} isFirstWeek The first week is always labelled.
+ * @param {string} lastDay The calendar's last day. A month that starts after it gets no label.
  * @returns {string | undefined} For example "Nov", or nothing.
  */
-function newMonthInWeek(monday, isFirstWeek)
+function newMonthInWeek(monday, isFirstWeek, lastDay)
 {
   const days = Array.from({length: 7}, (_, index) => new Date(monday + index * DAY_MS).toISOString().slice(0, 10));
-  const first = isFirstWeek ? days[0] : days.find((date) => date.endsWith('-01'));
+  const first = isFirstWeek ? days[0] : days.find((date) => date.endsWith('-01') && date <= lastDay);
   return first && monthName(first);
 }
 

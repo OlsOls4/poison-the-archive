@@ -110,6 +110,12 @@ test('the static page holds every memory, receipt and lesson', () =>
   }
 });
 
+test('the calendar labels only the months it covers', () =>
+{
+  const labels = [...PAGE.matchAll(/<span data-filed="\d"[^>]*data-month="([^"]+)"/g)].map(([, label]) => label);
+  assert.deepEqual(labels, ['Oct', 'Nov', 'Dec']);
+});
+
 test('the page only uses relative paths for its own files', () =>
 {
   assert.doesNotMatch(PAGE, /(?:src|href)="\/(?!\/)/);
