@@ -220,6 +220,7 @@
   align-items: flex-start;
   gap: 1.4rem;
   min-width: 0;
+  container-type: inline-size;
 }
 
 .desk__checks
@@ -254,7 +255,7 @@
 {
   margin: .4rem 0 .2rem .4rem;
   color: var(--verdict-stamp);
-  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-size: min(4.4rem, 14.5cqw);
   transform: rotate(-4deg);
 }
 
