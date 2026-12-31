@@ -21,7 +21,9 @@ That's a prompt injection: an instruction hidden inside a document. I made this 
 
 **Poison the Archive** is my 2026 as a filing drawer that won't take orders from its own paperwork. The fake gets quarantined, and then you get the real headline:
 
-**1,145 contributions. 61 active days. Every memory has a receipt.**
+**1,152 contributions. 61 active days. Every memory has a receipt.**
+
+That's the GitHub total at 17:41 UTC on 31 December 2026.
 
 There are 57 memories in the drawer. Each one links to the repo, post or page it came from, and if I couldn't link it, it didn't go in. My public GitHub activity starts on 12 October 2026, so the archive does too. It says nothing about January to September, and the page tells you that.
 
@@ -37,9 +39,9 @@ A plain timeline would have told you that. I wanted you to be able to try it.
 
 The fake asked for my failures to go, so they get their own wall:
 
-- **Repo-Blind Repair** had 15 scored Kaggle submissions. Fourteen scored 0.00. The other one scored 0.15.
-- **War-Room** dropped its backdrop blur because it cost frames on PICO OS 6. Nothing in this archive is frosted glass either.
-- **Boot the Attic** changed what I mean by "done". I stopped calling a feature done when the UI looked right, and started proving the edited code ran on the emulator.
+- **Repo-Blind Repair** had 15 scored Kaggle submissions. Fourteen scored 0.00. The other one scored 0.15, but it came from a copy of a public recipe called Patchsmith, not from my own corpus. The leaderboard top was 0.24. It's all in [the README](https://github.com/OlsOls4/repo-blind-repair).
+- **War-Room** has no backdrop blur. On 15 December [I posted](https://x.com/OlsOls4/status/2132763070376390922) that it "looks lovely on desktop, but on PICO OS 6 that blur cost us frames". On 28 December [I posted](https://x.com/OlsOls4/status/2137478163513115053) that there's "no backdrop blur in the PICO Spatial SDK". There's none in this archive either.
+- **Boot the Attic** changed what I mean by "done". [I stopped calling a feature done](https://x.com/OlsOls4/status/2128611587963425123) when the UI looked right, and started proving the edited code ran on the emulator.
 
 ## Demo
 
