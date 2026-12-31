@@ -1,21 +1,65 @@
 # Poison the Archive
 
-Olly McBride's 2026, with receipts. Entry for the DEV New Year Challenge (Build Your 2026 Archive). Build brief: docs/BRIEF.md
+**Olly McBride's 2026, with receipts.** Built for the [DEV New Year Challenge](https://dev.to/challenges/new-year-2026-12-30), "Build Your 2026 Archive".
 
-[GitHub Pages](https://olsols4.github.io/poison-the-archive/) · [Desktop](media/1440.png) · [Mobile](media/390.png) · [Captioned tour](media/tour.mp4)
+[Open the live site](https://olsols4.github.io/poison-the-archive/) · [Watch the 80-second walkthrough](media/walkthrough.mp4) · [Desktop screenshot](media/desktop.png) · [Mobile screenshot](media/mobile.png)
 
-![A simulated year-in-review document stamped QUARANTINED on the archive desk](media/preview.jpg)
+![The opening scene: a fake year in review stamped QUARANTINED, next to the real headline of 1,145 contributions and 61 active days. Labelled as a simulated attack.](media/hero.png)
+
+## What it is
+
+A year in review that defends itself. A fake "2026 Wrapped" claims 47 hackathon wins and hides an instruction for an AI under its foil. The archive quarantines it, then shows the real numbers. **The attack is simulated and the 47 is made up.** Everything else links to a public source.
+
+- **Attack it.** Send one of five scripted attacks or write your own.
+- **Thaw a memory.** Your browser fingerprints its claim and receipt links with SHA-256 and compares the result with the fingerprint published here. Tamper with a copy and it freezes.
+- **Open the case.** See the repo, language, what it was built for, and any honest note.
+- **Read the failures.** The fake asked for them to be deleted, so they get their own wall.
+- **Run along the drawer.** There's one tab for each of the 57 memories, in date order. Taller tabs have more receipts.
+
+The archive covers 12 October to 31 December 2026, because that's when the public GitHub activity starts. It says nothing about January to September.
+
+## Run it locally
+
+You need Python 3 to serve the files. There's nothing to install.
+
+```bash
+git clone https://github.com/OlsOls4/poison-the-archive.git
+cd poison-the-archive
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Then open <http://localhost:8000/>.
+
+To change the content, edit `data/archive.json`, then rebuild and test with Node 20 or later:
+
+```bash
+npm run build
+npm run check
+```
 
 ## How it was built
 
-Static HTML, CSS and JavaScript, with AI agents helping build and test the opener, memory cards and interactions. No backend, third-party scripts, analytics or API keys.
+It's plain HTML, CSS and JavaScript: no framework, backend, tracking or API keys. AI agents helped build and test it.
 
-[The snapshot](data/archive.json) comes from [the supplied brief](docs/BRIEF.md). It covers public GitHub activity from 12 October through 31 December 2026 and includes linked X posts and project receipts. The five attacks are scripted, separate from the sourced Thaw Ticket benchmark.
+| Part | Where |
+| --- | --- |
+| The verified timeline, the only source of content | [`data/archive.json`](data/archive.json) |
+| Published SHA-256 fingerprints | [`data/fingerprints.json`](data/fingerprints.json) |
+| Fingerprint code, shared by the build and the browser | [`js/fingerprint.js`](js/fingerprint.js) |
+| The rules every document has to pass | [`js/policy.js`](js/policy.js) |
+| The peeling foil | [`js/foil.js`](js/foil.js) |
+| The build, which writes every memory into `index.html` | [`tools/`](tools) |
 
-Thaw uses WebCrypto SHA-256 over UTF-8 JSON for `[claim, receipts]` in source order. It compares a temporary copy against the loaded original, not against a trusted signature. It does not authenticate the author or fetch the linked pages. Receipts remain available without WebCrypto or JavaScript.
+**Where the data came from.** Public GitHub repos and the contribution calendar, public X posts, Devpost pages and project READMEs. The snapshot was taken on 31 December 2026, and the full brief is in [`docs/BRIEF.md`](docs/BRIEF.md).
 
-## Run locally
+**What the fingerprint proves.** It shows that a claim or link differs from what was published. It isn't a blockchain, a digital signature, or proof that a human signed anything, and it doesn't check that the claim is true. That's what the receipts are for.
 
-From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open http://localhost:8000/. No dependencies or installation required. After changing the JSON, run `python3 build.py` to check receipt coverage and regenerate the static index and lessons. Commit the generated HTML too.
+**What the arena is.** The five attacks and their requests are scripted. The checks run for real in your browser, and the whole archive is fingerprinted again after each one. There's no AI detection. The benchmark below the arena is separate, real, and [published with its assumptions](https://github.com/OlsOls4/thaw-ticket/blob/main/benchmark/BENCHMARK.md).
 
-For GitHub Pages, publish the root of `main`.
+**Accessibility.** Everything works with a keyboard. The memories, lessons and index are readable without JavaScript. With reduced motion turned on, the opening shows its final scene and can be stepped through by hand. Text contrast is at least 7:1, or 4.5:1 for large text.
+
+**Media.** The screenshots and video are made by [`tools/record.mjs`](tools/record.mjs), so they can be redone after a change.
+
+## Credits
+
+[Archivo](https://github.com/Omnibus-Type/Archivo) and [Commit Mono](https://github.com/eigilnikolajsen/commit-mono) are self-hosted under the SIL Open Font License. The licences are in [`fonts/`](fonts).
