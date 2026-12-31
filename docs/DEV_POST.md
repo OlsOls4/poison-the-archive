@@ -64,7 +64,7 @@ Repo: [github.com/OlsOls4/poison-the-archive](https://github.com/OlsOls4/poison-
 
 ## How I Built It
 
-**Who did what.** I chose the challenge and the direction of the concept. AI agents did the research, design and code, and drafted this post.
+**Who did what.** I picked this challenge and set the ground rules: only real, linked facts from my year, nothing private, zero spend. AI agents did the rest: the research, the concept, the design and code, and the draft of this post.
 
 **The stack.** It's static HTML, CSS and JavaScript on GitHub Pages, with no framework or backend. A small Node script writes every memory into the page, so you can read them all with JavaScript turned off. It works by keyboard, and if you've asked for less motion, you step through the opening yourself.
 
